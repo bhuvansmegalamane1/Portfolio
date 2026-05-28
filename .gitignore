@@ -1,3 +1,7 @@
 .DS_Store
 Thumbs.db
 *.log
+.firebase/
+.agents/
+skills-lock.json
+.github/workflows/firebase-hosting-*.yml
