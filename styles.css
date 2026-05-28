@@ -27,30 +27,44 @@ body {
   color: var(--text);
   font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   background:
-    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 25%), rgba(67, 209, 123, 0.15), transparent 26rem),
-    linear-gradient(135deg, #08120d 0%, #14241a 45%, #10191b 100%);
-  background-size: 40px 40px, 40px 40px, auto, auto;
+    linear-gradient(90deg, rgba(90, 190, 122, 0.09) 1px, transparent 1px),
+    linear-gradient(rgba(90, 190, 122, 0.09) 1px, transparent 1px),
+    radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 25%), rgba(67, 209, 123, 0.22), transparent 28rem),
+    radial-gradient(circle at 82% 18%, rgba(216, 166, 74, 0.1), transparent 26rem),
+    linear-gradient(135deg, #07110b 0%, #102018 45%, #111514 100%);
+  background-size: 40px 40px, 40px 40px, auto, auto, auto;
   overflow-x: hidden;
   transition: background 900ms ease;
 }
 
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -4;
+  pointer-events: none;
+  background:
+    linear-gradient(135deg, transparent 0 72%, rgba(67, 209, 123, 0.08) 72% 78%, transparent 78%),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 80px);
+  opacity: 0.85;
+  transform: translateY(calc(var(--scroll, 0) * -0.02px));
+}
+
 body.theme-software {
   background:
-    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    radial-gradient(circle at 18% 18%, rgba(67, 209, 123, 0.2), transparent 28rem),
-    linear-gradient(135deg, #07140d 0%, #17291e 45%, #11191b 100%);
+    linear-gradient(90deg, rgba(90, 190, 122, 0.09) 1px, transparent 1px),
+    linear-gradient(rgba(90, 190, 122, 0.09) 1px, transparent 1px),
+    radial-gradient(circle at 18% 18%, rgba(67, 209, 123, 0.26), transparent 28rem),
+    linear-gradient(135deg, #07140d 0%, #17321f 45%, #11191b 100%);
   background-size: 40px 40px, 40px 40px, auto, auto;
 }
 
 body.theme-data {
   background:
-    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    radial-gradient(circle at 82% 18%, rgba(216, 166, 74, 0.18), transparent 29rem),
-    linear-gradient(135deg, #11120d 0%, #252417 42%, #163026 100%);
+    linear-gradient(90deg, rgba(90, 190, 122, 0.08) 1px, transparent 1px),
+    linear-gradient(rgba(90, 190, 122, 0.08) 1px, transparent 1px),
+    radial-gradient(circle at 82% 18%, rgba(216, 166, 74, 0.23), transparent 29rem),
+    linear-gradient(135deg, #11120d 0%, #282617 42%, #163026 100%);
   background-size: 40px 40px, 40px 40px, auto, auto;
 }
 
@@ -76,8 +90,8 @@ a {
   width: 26rem;
   height: 26rem;
   border-radius: 4px;
-  background: rgba(67, 209, 123, 0.12);
-  filter: blur(28px);
+  background: rgba(67, 209, 123, 0.2);
+  filter: blur(34px);
   transform: translate(calc(var(--mouse-x, 50vw) - 13rem), calc(var(--mouse-y, 50vh) - 13rem));
   pointer-events: none;
 }
@@ -317,13 +331,13 @@ h3 {
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 2px;
   background:
-    linear-gradient(135deg, rgba(67, 209, 123, 0.13), transparent 34%),
-    linear-gradient(315deg, rgba(216, 166, 74, 0.13), transparent 33%),
-    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
-    rgba(22, 34, 27, 0.82);
+    linear-gradient(135deg, rgba(67, 209, 123, 0.2), transparent 34%),
+    linear-gradient(315deg, rgba(216, 166, 74, 0.16), transparent 33%),
+    linear-gradient(rgba(128, 210, 150, 0.11) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(128, 210, 150, 0.11) 1px, transparent 1px),
+    rgba(18, 36, 25, 0.92);
   background-size: auto, auto, 34px 34px, 34px 34px, auto;
-  box-shadow: 12px 12px 0 rgba(0, 0, 0, 0.28), inset 0 0 0 4px rgba(255, 255, 255, 0.025);
+  box-shadow: 14px 14px 0 rgba(0, 0, 0, 0.34), inset 0 0 0 4px rgba(255, 255, 255, 0.035), 0 0 80px rgba(67, 209, 123, 0.08);
   overflow: hidden;
   transform: perspective(900px) rotateX(1deg) rotateY(-2deg);
 }
@@ -404,7 +418,7 @@ h3 {
 .stage-halo {
   border-radius: 2px;
   filter: blur(8px);
-  opacity: 0.28;
+  opacity: 0.5;
 }
 
 .halo-a {
@@ -509,14 +523,14 @@ h3 {
   color: #eef5ff;
   font-weight: 760;
   box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.3), inset 0 0 0 2px rgba(255, 255, 255, 0.025);
-  animation: none;
+  animation: float 7s steps(5) infinite;
 }
 
 .chip-a { top: 30%; left: 12%; }
-.chip-b { top: 18%; right: 10%; }
-.chip-c { bottom: 19%; left: 12%; }
-.chip-d { bottom: 17%; right: 12%; }
-.chip-e { top: 49%; right: 6%; }
+.chip-b { top: 18%; right: 10%; animation-delay: -1s; }
+.chip-c { bottom: 19%; left: 12%; animation-delay: -2s; }
+.chip-d { bottom: 17%; right: 12%; animation-delay: -3s; }
+.chip-e { top: 49%; right: 6%; animation-delay: -4s; }
 
 .mini-panel {
   z-index: 2;
@@ -619,7 +633,7 @@ h3 {
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 1px;
   box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.2);
-  animation: none;
+  animation: voxel-lift 9s steps(4) infinite;
 }
 
 .voxel.dirt {
